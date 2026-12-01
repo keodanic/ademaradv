@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  /* Seção 4 do DESIGN.md */
+  --color-basalt: #16181a;
+  --color-basalt-deep: #111315;
+  --color-blueprint: #1f2327;
+  --color-limestone: #f3f1ec;
+  --color-vellum: #faf9f5;
+  --color-line: #ddd9d0;
+  --color-copper: #a8643b;
+  --color-copper-deep: #8f522e;
+  --color-copper-light: #c27b4f;
+  --color-steel: #3b4b59;
+  --color-body-dark: #c6c9cc;
+  --color-meta-dark: #878c91;
+  --color-body-light: #3d4145;
+  --color-meta-light: #6b7075;
+
+  /* Cantos 100% retos: remove toda a escala rounded-* do Tailwind */
+  --radius-*: initial;
+}
+
+@theme inline {
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-source-sans);
+  --font-mono: var(--font-space-mono);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    background: var(--color-basalt);
+    color: var(--color-body-light);
+    font-family: var(--font-source-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-playfair);
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    letter-spacing: normal;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper-light);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-copper);
+    color: var(--color-vellum);
+  }
+}
+
+/* Grade sutil de planta baixa */
+@utility planta-escura {
+  background-image:
+    linear-gradient(rgb(243 241 236 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 241 236 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility planta-clara {
+  background-image:
+    linear-gradient(rgb(22 24 26 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(22 24 26 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Metadado cadastral */
+@utility cadastral {
+  font-family: var(--font-space-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
