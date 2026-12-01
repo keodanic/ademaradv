@@ -52,12 +52,6 @@ export const advogado = {
 } as const;
 
 export const fotos = {
-  retrato: {
-    src: "/images/ademar/ademar-canabrava.jpg",
-    largura: 828,
-    altura: 995,
-    alt: "Dr. Ademar Canabrava Júnior, de terno preto e gravata listrada, com o diploma Amigo do 2º BEC, em Teresina",
-  },
   imprensa: {
     src: "/images/ademar/ademar-canabrava-tv.jpg",
     largura: 455,
@@ -66,6 +60,25 @@ export const fotos = {
     legenda: "Participação na imprensa • TV Cidade Verde — Teresina, PI",
   },
 } as const;
+
+/** Ficha institucional exibida na Hero */
+export const credenciais = [
+  {
+    rotulo: "01 // Escritório",
+    valor: advogado.escritorio,
+    detalhe: `Sócio-administrador desde ${advogado.anoFundacao}`,
+  },
+  {
+    rotulo: "02 // Formação",
+    valor: advogado.formacao[0].titulo,
+    detalhe: "Teresina - PI, 2010",
+  },
+  {
+    rotulo: "03 // Atendimento",
+    valor: `${advogado.endereco.bairro}, ${advogado.endereco.cidade}`,
+    detalhe: advogado.horarioResumo,
+  },
+] as const;
 
 export const navegacao = [
   { href: "/", rotulo: "Início" },

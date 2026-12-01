@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import { FotoImprensa, Retrato } from "@/components/Fotos";
+import { FotoImprensa } from "@/components/Fotos";
 import { PageLink } from "@/components/PageLink";
 import {
   botaoPrimario,
@@ -35,14 +35,31 @@ export default function OAdvogado() {
 
       <section className="bg-limestone">
         <Container className="grid items-start gap-12 py-20 lg:grid-cols-12 lg:py-28">
-          <div className="space-y-14 lg:col-span-5">
-            <Retrato />
-            <div className="mx-auto w-full max-w-[430px] border border-line bg-vellum p-6">
+          <div className="mx-auto w-full max-w-[430px] space-y-10 lg:col-span-5 lg:mx-0">
+            <div className="border border-line bg-vellum p-6">
               <span className="cadastral mb-5 block text-copper-deep">
                 Imprensa & Trajetória
               </span>
               <FotoImprensa tom="claro" />
             </div>
+            <ol className="border-t border-basalt/12">
+              {advogado.formacao.map(({ titulo, detalhe }, indice) => (
+                <li
+                  key={titulo}
+                  className="flex gap-6 border-b border-basalt/12 py-5"
+                >
+                  <span className="cadastral shrink-0 pt-1.5 text-copper-deep">{`0${indice + 1} //`}</span>
+                  <div>
+                    <h3 className="text-xl font-medium text-basalt">
+                      {titulo}
+                    </h3>
+                    <p className="mt-1 text-base leading-relaxed tracking-normal text-body-light">
+                      {detalhe}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
 
           <div className="lg:col-span-7 lg:pl-8">
@@ -77,25 +94,6 @@ export default function OAdvogado() {
                 BEC.
               </p>
             </div>
-
-            <ol className="mt-10 border-t border-basalt/12">
-              {advogado.formacao.map(({ titulo, detalhe }, indice) => (
-                <li
-                  key={titulo}
-                  className="flex gap-6 border-b border-basalt/12 py-5"
-                >
-                  <span className="cadastral shrink-0 pt-1.5 text-copper-deep">{`0${indice + 1} //`}</span>
-                  <div>
-                    <h3 className="text-xl font-medium text-basalt">
-                      {titulo}
-                    </h3>
-                    <p className="mt-1 text-base leading-relaxed tracking-normal text-body-light">
-                      {detalhe}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
 
             <PageLink href="/contato" className={`mt-10 ${botaoPrimario}`}>
               Consultar caso

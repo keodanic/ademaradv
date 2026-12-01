@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import { FotoImprensa, Retrato } from "@/components/Fotos";
+import { CardCredenciais } from "@/components/CardCredenciais";
+import { FotoImprensa } from "@/components/Fotos";
 import { IconeArea } from "@/components/IconeArea";
 import { PageLink } from "@/components/PageLink";
 import {
@@ -58,7 +59,7 @@ function Hero() {
           </span>
         </div>
         <div className="lg:col-span-5">
-          <Retrato />
+          <CardCredenciais />
         </div>
       </Container>
     </section>
